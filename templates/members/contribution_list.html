@@ -53,7 +53,7 @@
   <section class="card">
     <div class="card__body">
       {% if search_fields %}
-        <form class="filter-bar" method="get" role="search" aria-label="Filter {{ page_title|lower }}">
+        <form class="filter-bar" method="get" role="search" aria-label="Filter {{ page_title|lower }}" data-live-search>
           <label class="sr-only" for="record-search">Search records</label>
           <input id="record-search" class="input" type="search" name="q" value="{{ search_query }}"
                  placeholder="Search {{ page_title|lower }}…" autocomplete="off">

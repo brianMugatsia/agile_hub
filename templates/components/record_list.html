@@ -25,7 +25,7 @@
   <section class="card">
     <div class="card__body">
       {% if search_fields or date_filter_field or filter_fields or filter_hubs %}
-        <form class="filter-bar" method="get" role="search" aria-label="Filter {{ page_title|lower }}">
+        <form class="filter-bar" method="get" role="search" aria-label="Filter {{ page_title|lower }}" data-live-search>
           {% if search_fields %}
           <label class="sr-only" for="record-search">Search records</label>
           <input id="record-search" class="input" type="search" name="q" value="{{ search_query }}"

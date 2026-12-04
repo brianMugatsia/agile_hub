@@ -3,6 +3,7 @@ import { initToasts } from "./modules/toast.js";
 import { initFormValidation } from "./modules/form-validation.js";
 import { initFormsets } from "./modules/formset.js";
 import { initLoading } from "./modules/loading.js";
+import { initLiveSearch } from "./modules/live-search.js";
 import { initModals } from "./modules/modal.js";
 import { initMoney } from "./modules/money.js";
 import { initMotion } from "./modules/motion.js";
@@ -57,6 +58,7 @@ document.addEventListener("DOMContentLoaded", () => {
   initFormValidation();
   initFormsets();
   initLoading();
+  initLiveSearch();
   initModals();
   initMoney();
   initMotion();

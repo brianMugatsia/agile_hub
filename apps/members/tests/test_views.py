@@ -21,6 +21,7 @@ def test_admin_can_add_and_edit_members_and_businesses(client, make_user, roles)
 
     member_list = client.get(reverse("members:list"))
     assert member_list.status_code == 200
+    assert b'data-live-search' in member_list.content
     assert b"Edit" in member_list.content
     assert reverse("members:detail", args=[member.pk]).encode() in member_list.content
 
@@ -400,6 +401,7 @@ def test_customer_search_finds_matches_beyond_first_page(client, make_user, role
     response = client.get(reverse("members:customers_list"), {"q": "NextPage"})
 
     assert response.status_code == 200
+    assert b'data-live-search' in response.content
     assert response.context["paginator"].count == 1
     assert b"NextPage Client" in response.content
 
