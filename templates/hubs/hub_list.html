@@ -10,7 +10,9 @@
 {% endblock %}
 
 {% block content %}
-  <form class="hub-toolbar" method="get" role="search" aria-label="Search hubs" data-live-search>
+  <form class="hub-toolbar" method="get" role="search" aria-label="Search hubs"
+        data-live-search data-live-search-mode="table" data-live-search-results="#hub-list-results"
+        data-live-search-count="#hub-results-count">
     <div class="hub-search">
       {% icon "search" %}
       <label class="sr-only" for="hub-search">Search hubs</label>
@@ -19,15 +21,14 @@
     </div>
     <button class="btn btn--secondary" type="submit">Search</button>
     {% if page_obj %}
-      <span class="hub-toolbar__count">{{ page_obj.paginator.count }} hub{{ page_obj.paginator.count|pluralize }}</span>
+      <span class="hub-toolbar__count" id="hub-results-count">{{ page_obj.paginator.count }} hub{{ page_obj.paginator.count|pluralize }}</span>
     {% endif %}
   </form>
 
-  {% if filter_error %}<p class="alert alert--danger" role="alert">{{ filter_error }}</p>{% endif %}
-
-
-  {% if object_list %}
-    <div class="hub-grid">
+  <div id="hub-list-results" aria-live="polite">
+    {% if filter_error %}<p class="alert alert--danger" role="alert">{{ filter_error }}</p>{% endif %}
+    {% if object_list %}
+      <div class="hub-grid">
       {% for hub in object_list %}
         <article class="hub-card" data-status="{{ hub.status|lower }}" style="--i: {{ forloop.counter0 }}">
           <header class="hub-card__top">
@@ -76,12 +77,13 @@
           </footer>
         </article>
       {% endfor %}
-    </div>
-  {% else %}
-    <section class="card"><div class="card__body">
-      {% include "partials/empty_state.html" with title="No hubs found" message="Try a different search, or add a hub to get started." %}
-    </div></section>
-  {% endif %}
+      </div>
+    {% else %}
+      <section class="card"><div class="card__body">
+        {% include "partials/empty_state.html" with title="No hubs found" message="Try a different search, or add a hub to get started." %}
+      </div></section>
+    {% endif %}
 
-  {% include "partials/pagination.html" %}
+    {% include "partials/pagination.html" %}
+  </div>
 {% endblock %}

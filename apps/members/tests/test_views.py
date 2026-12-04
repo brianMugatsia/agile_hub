@@ -405,6 +405,15 @@ def test_customer_search_finds_matches_beyond_first_page(client, make_user, role
     assert response.context["paginator"].count == 1
     assert b"NextPage Client" in response.content
 
+    ajax_response = client.get(
+        reverse("members:customers_list"),
+        {"q": "NextPage"},
+        HTTP_X_REQUESTED_WITH="XMLHttpRequest",
+    )
+
+    assert ajax_response.status_code == 200
+    assert b"NextPage Client" in ajax_response.content
+    assert b"<html" not in ajax_response.content
 
 
 def test_customer_table_links_to_customer_profile_not_member_profile(client, make_user, roles):

@@ -46,6 +46,11 @@ class ScopedModelListView(LoginRequiredMixin, PermissionRequiredMixin, PageMixin
             return super().get_permission_required()
         return (f"{self.model._meta.app_label}.view_{self.model._meta.model_name}",)
 
+    def get_template_names(self):
+        if self.request.headers.get("x-requested-with") == "XMLHttpRequest":
+            return ["components/record_list_results.html"]
+        return super().get_template_names()
+
     def get_queryset(self):
         queryset = self._search(scope_queryset(super().get_queryset(), self.request.user))
         self.filter_error = ""
@@ -191,6 +196,7 @@ class ScopedModelListView(LoginRequiredMixin, PermissionRequiredMixin, PageMixin
             create_label=self.create_label,
             search_query=self.request.GET.get("q", ""),
             search_fields=self.search_fields,
+            live_search_mode="table",
             row_detail_url_name=self.row_detail_url_name,
             can_create=bool(
                 self.create_url_name

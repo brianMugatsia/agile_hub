@@ -8,7 +8,8 @@
 {% endblock %}
 
 {% block content %}
-<form method="get" class="filter-bar card" role="search" aria-label="Filter users" data-live-search>
+<form method="get" class="filter-bar card" role="search" aria-label="Filter users"
+      data-live-search data-live-search-mode="table" data-live-search-results="#user-list-results">
   <div class="filter-bar__field filter-bar__field--grow">
     <label class="sr-only" for="q">Search users</label>
     <input id="q" name="q" type="search" class="input" placeholder="Search name, username, email or phone" value="{{ filters.q }}" autocomplete="off">
@@ -36,7 +37,7 @@
   {% endif %}
 </form>
 
-<section class="card">
+<section class="card" id="user-list-results" aria-live="polite">
   {% if users %}
     <div class="table-wrap">
       <table class="table">
