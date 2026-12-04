@@ -389,6 +389,21 @@ def test_customer_leads_and_categories_and_upgrade(client, make_user, roles):
     assert lead.customer_type == MemberProfile.CustomerType.FARMER
 
 
+def test_customer_search_finds_matches_beyond_first_page(client, make_user, roles):
+    admin = make_user(role=Role.ADMIN)
+    client.force_login(admin)
+
+    for index in range(25):
+        MemberProfile.objects.create(name=f"Customer {index:02d}")
+    MemberProfile.objects.create(name="NextPage Client")
+
+    response = client.get(reverse("members:customers_list"), {"q": "NextPage"})
+
+    assert response.status_code == 200
+    assert response.context["paginator"].count == 1
+    assert b"NextPage Client" in response.content
+
+
 
 def test_customer_table_links_to_customer_profile_not_member_profile(client, make_user, roles):
     admin = make_user(role=Role.ADMIN)

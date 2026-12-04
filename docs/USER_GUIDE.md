@@ -1,118 +1,195 @@
 # Agile Hub User Guide
 
-**Agile Hub** is an enterprise multi-tenant retail and business management platform designed to streamline multi-hub retail operations, inventory tracking, sales attribution, staff payroll, agent commissions, and financial accounting.
+**Agile Hub** is an enterprise multi-tenant retail, service, and business management platform designed to streamline multi-hub retail operations, service bookings, inventory tracking, sales attribution, customer management, staff payroll, agent and service commissions, and financial accounting.
 
-This user guide follows the normal application screens. The sidebar is role-filtered, so you only see sections available to your account. If an expected screen or button is missing, ask an administrator to check your role, permissions, and hub membership; do not share accounts.
+This user guide follows the normal application screens from **Dashboard** to **Settings**. The sidebar is role-filtered, so you only see sections available to your account. If an expected screen or button is missing, ask an administrator to check your role, permissions, and hub membership; do not share accounts.
+
+---
 
 ## 1. Sign in and orient yourself
 
 1. Open the application URL and sign in with your username or email and password.
-2. Start at **Dashboard**. Use the sidebar to move between **Operations**, **Staff & Payments**, **Finance & Insight**, and **Administration**.
-3. Open your profile to update your contact details or change your password. Use **Notifications** to read alerts such as low-stock warnings, commission accruals, and payroll status changes.
+2. Start at **Dashboard**. Use the sidebar to navigate across **Operations**, **Services & Equipment**, **Staff & Payments**, **Finance & Insight**, **Reports**, and **Administration**.
+3. Open your profile to update contact details or change your password. Use **Notifications** to read alerts such as low-stock warnings, commission accruals, booking updates, and payroll status changes.
 4. Sign out when finished, especially on a shared device.
 
-Lists generally provide search, filters, pagination, and CSV/Excel downloads where enabled. Use **Details** to inspect a record. Use **Edit** only when it is offered; not every record can be edited, especially records that represent financial or inventory history.
+Lists generally provide search, filters, pagination, and CSV/Excel downloads where enabled. Use **Details** to inspect a record, and **Edit** where authorized.
 
-## 2. Accounts, roles, hubs, and members
+---
 
-### Create a user and grant access
+## 2. How to perform data entries
 
-An Admin or Super Admin opens **Users → Add user**, enters the user's name, email, username, phone, role, and initial password, then saves. Admins can assign operational roles, but only Super Admins can grant Admin or Super Admin. Assign the least-privileged role that suits the person's job.
+Agile Hub supports three primary methods for entering and managing operational data, depending on scale and workflow:
 
-For hub-scoped staff, open **Hubs** and add the person as a member of the correct hub; hub membership is separate from the person's role. A Hub Manager can work only in hubs they manage or are actively assigned to. Keep accounts active only while access is needed; inactive users cannot sign in.
+### A. Interactive Web Form Entry (Single Records)
+1. **Navigate**: Use the role-filtered sidebar to locate the target module (e.g., **Members**, **Products**, **Inventory**, **Sales**, **Finance → Expenses**, **Payroll**).
+2. **Initiate Creation**: Click the primary action button for the screen (e.g., **Add customer**, **Add product**, **New sale**, **Record movement**, **Add expense**).
+3. **Complete Form Fields**: Fill in required fields (marked with indicators) such as Hub assignment, names, SKUs, quantities, monetary amounts, and categories.
+4. **Validation & Submission**: Submit the form. The system performs inline validation and transactional checks (e.g., verifying stock availability for sales). Upon success, a confirmation message appears and you are redirected to the record detail or list view.
+5. **Editing & Locking**: To modify an existing record, open its detail view and select **Edit** (if authorized). Note that core financial and inventory lines on locked transactional records (such as completed sales, stock movements, or approved salaries) are restricted to prevent ledger discrepancies; only metadata fields like notes or payment references can be updated.
 
-### Set up hubs
+### B. Bulk Spreadsheet Imports (Batch Data Entry)
+For large initial setup or batch updates (such as products, inventory balances, member profiles, or operating expenses):
+1. **Navigate**: Open the target module and select **Import** (e.g., **Products → Import**, **Inventory → Import**, **Members → Import**, **Expenses → Import**).
+2. **Download Template**: Download the provided Excel template (`.xlsx`) which specifies the required column headers and format.
+3. **Populate Data**: Enter data rows into the spreadsheet. 
+   - Observe limits: Maximum 500 data rows per file; file size must be 2 MB or smaller.
+   - **Important**: Do not include Excel formulas in cells; provide static values only.
+4. **Upload & Preview**: Upload the completed workbook. Agile Hub stages the import and runs validation checks across all rows.
+5. **Handle Validation Errors**: If rows contain validation issues, review the error report. Rejected rows can be downloaded with validation explanations for correction. Staged reports remain available to the uploader for 15 minutes.
+6. **Confirm Import**: Review the valid preview rows and confirm the import to commit records transactionally into the database.
 
-Create a hub before assigning its staff, products, or transactions. A Super Admin creates hubs. An Admin or an authorized Hub Manager can edit a hub they are allowed to manage. Check the hub's status and manager/membership before entering operations; inactive hubs cannot accept sales or stock movements.
+### C. Programmatic / API Data Entry
+For automated integrations or external system connectors, authenticated REST API endpoints (under `/api/`) support programmatic record creation and state transitions (such as completing sales or booking services) using valid JWT authentication tokens and appropriate permission scopes.
 
-### Add members and businesses
+---
 
-1. An administrator creates a user with the **Member** role.
-2. Under **Members**, choose **Add member**, select that user, and complete the profile and hub assignment.
-3. Under **Businesses**, choose **Add business**, select the member, and enter the business name, contact/registration details, hub, and status.
-4. To update either record, choose its **Edit** action. A member can update only their own profile/businesses; administrators can manage them across the organization.
+## 3. Dashboard (`/dashboard/`)
 
-Set a business to active before associating it with a sale. Business/hub associations must agree.
+The Dashboard is your primary control center immediately after sign-in:
+- **Active Hub Switcher**: Switch between accessible operating hubs to view hub-scoped metrics and operations.
+- **Key Performance Indicators (KPIs)**: Summarized operational metrics including sales totals, inventory levels, active members, and financial summaries.
+- **Operational Alerts**: Real-time warnings such as low stock levels, pending approvals, and unverified transactions.
+- **Quick Actions**: Shortcuts to commonly used actions like recording sales, adding products, or reviewing pending payroll items.
 
-## 3. Products, stock, suppliers, and purchase orders
+---
 
-### Prepare the catalogue and opening stock
+## 4. Administration: Accounts, Users & Hubs (`/accounts/`, `/hubs/`)
 
-1. Add products under **Products** with a unique SKU, name, selling price, cost price, unit, and reorder level.
-2. Record the opening stock using **Inventory → Record movement**. Choose the correct hub, product, movement type/direction, quantity, and reference or note. A positive whole-number quantity is required.
-3. Use the **Inventory** list to review the stock ledger and hub balances. Products can be imported from the supplied spreadsheet template; preview the import and fix/download rejected rows before confirming it.
+### Managing Users & Roles
+- **User Directory**: Navigate to **Administration → Users** to view system users.
+- **Add User**: Click **Add user**, enter name, email, username, phone, role, and initial password.
+- **Roles & Permissions**: Assign appropriate roles (Super Admin, Admin, Hub Manager, Finance Officer, Sales Agent, Service Provider, Worker, Member, Viewer). Least-privileged access is strongly recommended.
+- **Password & Profile**: Users can update their contact details or change passwords via **Profile** and **Password Change**.
 
-Inventory transactions are the stock history. Do not try to correct an old transaction by editing or deleting it; record the appropriate supported movement so the ledger retains its history.
+### Managing Hubs
+- **Hub List**: Super Admins can manage operational hubs under **Hubs**.
+- **Add Hub / Edit Hub**: Create physical or operational hubs with names, codes, and location details.
+- **Hub Memberships**: Assign staff and managers to specific hubs. Hub managers can operate only within their assigned hubs.
 
-### Reorder stock
+---
 
-1. Add an active supplier under **Purchase orders → Suppliers**.
-2. When items reach their reorder levels, create a reorder purchase order for the correct hub and supplier. The system includes active low-stock products and proposes quantities.
-3. When deliveries arrive, open the order's **Receive** action and enter the quantity received for each line. Partial receipts are supported; receive the balance later. Receiving writes inventory movements and updates the order status.
+## 5. Members, Customers & Contributions (`/members/`)
 
-## 4. Record and reconcile sales
+### Customer Management
+- Navigate to **Members → Customers** to view registered buyers.
+- Use **Add customer** to register new customers with contact details, hub assignment, and category.
+- Customer upgrade workflows support transitioning retail buyers to registered business partners.
 
-1. Admins, Hub Managers, Sales Agents, and Super Admins can record sales. Under **Sales**, choose **New sale**. Select an active hub, an active product, and a positive quantity. Add customer details, an optional active business, payment method/reference, and notes as appropriate. Finance Officers, Viewers, Workers, and Members do not have sale-entry permission.
-2. Submit the sale. The application checks available stock, records the completed sale and stock-out movement, and accrues an agent commission when the seller is a Sales Agent. Cash/mobile/bank sales record an income cash-flow entry; credit sales do not record cash received.
-3. Use the Sales list and detail page to review it. The **Edit** action changes only customer name/phone, payment reference, and notes. Product lines, quantity, amount, payment method, hub, and business are locked because they affect stock, cash flow, and commissions.
-4. Refund a completed sale only through the authorized refund workflow with a reason (the default role matrix grants this action to Super Admin). It records returned stock and, for non-credit sales, a refund cash-flow outflow. Do not use a regular stock adjustment to disguise a sales refund.
-5. Open **Sales / stock reconciliation**, choose the date range, and review matched movements and discrepancies. It compares sale quantities with the linked inventory ledger within hubs you can access. Investigate each unmatched or quantity-mismatched entry against the source sale and movement history; correct the underlying process with an authorized transaction, not by editing ledger records.
+### Business Registry
+- Navigate to **Members → Businesses** to manage member-owned businesses.
+- Link businesses to members, enter business names, registration details, hub assignment, and operational status.
 
-Sales and inventory exports are available where the list offers them. Check the hub/date filters before exporting so the file contains the intended scope.
+### Contributions & Savings
+- Track member savings, share capital, and membership contributions under **Members → Contributions**.
+- Record contributions using **Add Contribution** or bulk import via spreadsheet templates.
 
-## 5. Staff, commissions, and payroll
+### Bulk Import
+- Member and business records can be batch-imported using Excel templates via **Members → Import**.
 
-### Staff and payroll
+---
 
-1. Create a user with the **Worker** role under **Users**.
-2. Under **Workers**, choose **Add worker** and assign that user to the right hub. Enter employee ID, position, monthly salary, hire date, and active status.
-3. A user with salary-entry permission opens **Workers' Salaries → Prepare salary**, selects the worker and period, enters gross pay and deductions, and submits. Net pay is gross pay less deductions. New records enter **Pending approval**.
-4. An authorized approver reviews the period and amount, then chooses **Approve**. A Finance Officer can then choose **Pay** for an approved record. Payment marks it paid, creates a Payroll cash-flow outflow, records an audit event, and notifies the worker.
+## 6. Products, Inventory & Purchase Orders (`/products/`, `/inventory/`)
 
-Admins can prepare and approve salaries but do not have the normal Pay action; Finance Officers can prepare, approve, and pay. Hub Managers can create worker profiles but cannot approve/pay salary records. Worker profiles currently have a list/create screen but no normal-screen edit action. Workers can view only their own payroll. There is no normal-screen salary rejection action at present; correct a pending record through the available workflow or seek administrator assistance rather than assuming the unused Rejected status is actionable.
+### Understanding SKU (Stock Keeping Unit)
+A **SKU** is a unique alphanumeric code assigned to each distinct product, variant, or item managed in Agile Hub. 
+- **Purpose**: SKUs uniquely identify items across multi-hub inventories, link sales to stock reductions, connect purchase orders to supplier deliveries, and prevent product duplication.
+- **Rules & Formatting**:
+  - **Uniqueness**: SKUs must be globally unique across the entire system (enforced case-insensitively).
+  - **Length**: Up to 40 characters.
+  - **Best Practices**: Use clear, structured alphanumeric codes (e.g., `PROD-OIL-500`, `AGRI-FEED-01`). Avoid spaces or special characters that may complicate URL routing or barcode scanning.
 
-### Agent commissions
+### Managing Products & Opening Stock
+1. **Add Product**: Navigate to **Products → Add product**. Enter the unique **SKU**, name, selling price, cost price, unit, category, and reorder level. Save the product.
+2. **Record Opening Stock**: Navigate to **Inventory → Record movement**. Select the correct hub, enter the product SKU, select movement type (e.g., `Receipt`), enter quantity, and save.
+3. **Bulk Import**: Use **Products → Import** and **Inventory → Import** with Excel templates to batch-upload catalogs and opening balances.
 
-Commissions are accrued automatically for eligible completed Sales Agent sales. The default rate is 20% unless an effective-dated setting applies. A Super Admin opens **Commissions → Settings** and enters a user-facing percentage, such as `12.5` for 12.5%, plus the effective date. The new rate applies to sales completed from that date; existing commission records retain their stored rate.
+### Suppliers & Purchase Orders
+- **Suppliers**: Manage supplier directories under **Purchase orders → Suppliers**.
+- **Purchase Orders**: Create purchase orders for items reaching reorder levels.
+- **Receiving Orders**: Process deliveries using the order's **Receive** action to automatically update inventory ledger balances and order status.
 
-An authorized approver reviews pending commissions and approves or rejects them; rejection requires a reason. A Finance Officer pays approved commissions. Payment creates a Sales commission cash-flow outflow and sends the agent a notification. Reversal requires a reason. Agents can view their own statement; staff with broader commission permissions can review the list and sale details.
+---
 
-## 6. Finance and reports
+## 7. Sales & Stock Reconciliation (`/sales/`)
 
-### Finance screens
+- **Recording Sales**: Admins, Hub Managers, and Sales Agents navigate to **Sales → New sale**, select hub, product SKU, quantity, customer details, and payment method, then submit. The system verifies stock availability, records the sale, deducts inventory, and accrues agent commission.
+- **Edits & Locks**: Edits are restricted to customer contact details, payment reference, and notes; core financial and inventory lines are locked.
+- **Refunds**: Authorized refunds record returned stock and cash refund outflows.
+- **Reconciliation**: Review **Sales / stock reconciliation** reports to audit sales quantities against inventory ledger movements.
 
-- **Income statement** defaults to the current month. Enter a start date, end date, or both to select a period (maximum 366 days). It summarizes completed-sale revenue, cost of goods, accrued commissions, payroll, and any existing statement expense items. Those statement items do not currently have a normal-screen entry form.
-- **Cash flow** contains both manually recorded transactions and transactions generated by sales, refunds, commission payments, and salary payments. Authorized users can choose **Record cash flow** for a supported manual entry. Associate a business only with its hub; the form rejects a conflicting hub/business selection.
-- **Break-even**, **Projections**, and **Ratios** are decision-support calculations. Break-even and projections use values submitted on the screen and do not save a forecast.
-- **Assets**, **Liabilities**, **Equity**, **Startup costs**, and **Funding sources** are currently browse/report screens, not complete data-entry workflows in the normal application. Do not treat them as maintained ledgers.
+---
 
-Finance Officers and Hub Managers see hub-scoped records. Members see their own permitted business data. Financial totals depend on the stored operational records and date/status rules, so reconcile them against source transactions before using them for decisions.
+## 8. Services, Resources, Providers & Bookings (`/services/`)
 
-### Reports, exports, approvals, and audit history
+- **Service Catalog**: Manage service types and standard pricing under **Services → Catalog**.
+- **Hub Resources**: Track equipment, ripening chambers, harvesters, and machinery under **Services → Resources**.
+- **Service Providers**: Manage internal workers and external partner providers under **Services → Providers**.
+- **Service Bookings**: Create and manage service bookings (e.g., ripening batches or equipment rentals) under **Services → Bookings**, executing status updates and completion workflows.
 
-Use **Reports** for available operational summaries and **Sales / stock reconciliation** for sales-to-ledger checks. Use **Approval inbox** for pending salary and commission approvals where available; commission rejection is handled from the commission workflow. Export only the records you are authorized to access.
+---
 
-**Audit Logs** are restricted to Super Admins and record important actions such as sales, stock movements, payments, approvals, refunds, and administration changes. Review them when checking who performed a recorded operation.
+## 9. Staff, Payroll & Commissions (`/payroll/`, `/commissions/`)
 
-## 7. Role quick reference
+### Staff & Payroll
+- **Workers**: Manage worker profiles and salary details under **Payroll → Workers**.
+- **Salary Preparation**: Under **Payroll → Salaries → Prepare salary**, select worker and period, enter gross pay and deductions, and submit for approval.
+- **Approval & Payment**: Authorized approvers **Approve** salaries. Finance Officers execute **Pay**, recording payroll cash outflows.
 
-| Role | Typical work |
+### Commissions
+- **Agent Commissions**: Automatically accrued upon completed sales by Sales Agents. Super Admins configure rates under **Commissions → Settings**. Review, approve, pay, or reverse commissions through commission screens.
+- **Service Commissions**: Service provider commissions managed under **Commissions → Service Commissions**.
+
+---
+
+## 10. Finance, Expenses & Financial Tools (`/finance/`)
+
+- **Income Statement**: Summarizes revenue, cost of goods sold, accrued commissions, payroll, and operating expenses over selected date ranges.
+- **Cash Flow**: Tracks cash inflows and outflows from sales, refunds, commissions, payroll, and manual entries.
+- **Expenses**: Record operating expenses under **Finance → Expenses**. Supports creation, editing, deletion, export, and Excel template import.
+- **Balance Sheet Components**: Browse **Assets**, **Liabilities**, **Equity**, **Startup Costs**, and **Funding Sources**.
+- **Decision Support Pro Forma Tools**: Utilize **Break-Even Calculator**, **Projections**, and **Financial Ratios** for business planning.
+
+---
+
+## 11. Reports, Approvals Inbox & Audit Logs (`/reports/`, `/audit/`)
+
+- **Reports**: Access operational summaries, **Inventory Reconciliation**, **Gross Margins**, and **Forecasting Reports** via **Reports**.
+- **Approvals Inbox**: Centralized approval queue under **Reports → Approvals** for pending salary, agent commission, and service commission approvals.
+- **Audit Logs**: Comprehensive traceability of sensitive actions (restricted to Super Admins) under **Audit Logs**, exportable in multiple formats.
+
+---
+
+## 12. Notifications (`/notifications/`)
+
+- Real-time operational alerts accessible via the top navigation for low stock warnings, commission accruals, booking updates, and payroll status changes.
+
+---
+
+## 13. Settings & Security (`/settings/`)
+
+- Navigate to **Settings** (accessible to Admins, Super Admins, and Hub Managers) to access:
+  - **Account Security**: Links to manage profile details and update passwords.
+  - **Administration Links**: Quick access to manage users and hubs based on assigned permissions.
+
+---
+
+## 14. Role quick reference
+
+| Role | Typical work & scope |
 | --- | --- |
 | Super Admin | Full system administration, hubs, users, permissions, and commission settings |
 | Admin | Organization users and operations; member/business maintenance; prepare/approve salaries |
-| Hub Manager | Assigned hub operations, stock, purchase orders, sales, and local worker profiles |
-| Finance Officer | Hub-scoped finance, commission/payroll review and payment, exports |
+| Hub Manager | Assigned hub operations, stock, purchase orders, sales, services, and local worker profiles |
+| Finance Officer | Hub-scoped finance, commission/payroll review and payment, expense and report exports |
 | Sales Agent | Record sales and view own commission history |
+| Service Provider | Service bookings, execution, and service commission tracking |
 | Worker | View own salary records and notifications |
-| Member | View/update own profile and businesses and permitted related data |
+| Member / Customer | Profile, business, contributions, and personal transaction access |
 | Viewer | Read-only operational and reporting access in assigned hubs |
 
-Actual actions are controlled by permissions as well as role and hub scope. When access differs from this summary, the current permission matrix and the buttons shown for your account take precedence.
+---
 
-## 8. Practice safely with demo records
+## 15. Practice safely with demo records & limitations
 
-For a local development environment, follow the [README setup instructions](../README.md#demo-data) and seed sample data using `seed_demo_data`. Use a separate demo database for disposable experiments, not production. Never seed real customer or payroll data into a shared demo instance.
-
-## Important financial limitation
-
-Agile Hub is an operational management system, not a general ledger, double-entry accounting package, or audited HR/payroll system. Cash-flow entries are not editable through the normal UI after creation, and the asset/liability/equity/startup/funding screens do not have normal-screen entry forms. Commission reversals change the commission status, but a paid commission is not automatically represented by a recovery/refund cash-flow transaction. Confirm financial statements and any paid-commission reversal with an accountant and the relevant approver before relying on totals for statutory reporting.
+Use a dedicated demo environment for testing and training. Agile Hub functions as an operational and business management system rather than a full double-entry general ledger; reconcile key financial statements independently before statutory reporting.

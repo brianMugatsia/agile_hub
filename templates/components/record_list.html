@@ -60,24 +60,4 @@
     </div>
   </section>
 
-  <script>
-    document.addEventListener("DOMContentLoaded", function() {
-      const searchInput = document.getElementById("record-search");
-      if (!searchInput) return;
-      const tableRows = document.querySelectorAll("table.table tbody tr");
-      if (!tableRows.length) return;
-
-      searchInput.addEventListener("input", function() {
-        const query = searchInput.value.toLowerCase().trim();
-        tableRows.forEach(row => {
-          const text = row.textContent.toLowerCase();
-          if (text.includes(query)) {
-            row.style.display = "";
-          } else {
-            row.style.display = "none";
-          }
-        });
-      });
-    });
-  </script>
 {% endblock %}
